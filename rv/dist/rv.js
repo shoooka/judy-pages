@@ -159,6 +159,7 @@ var RV_CSS="body.rv-page .rv-hidden-host { display: none !important; }\nbody.rv-
     function meta(attr, name, v) { var e = document.head.querySelector('meta[' + attr + '="' + name + '"]'); if (!e) { e = document.createElement('meta'); e.setAttribute(attr, name); document.head.appendChild(e); } if (e.getAttribute('content') !== v) e.setAttribute('content', v); }
     meta('name', 'description', T.seoDesc); meta('property', 'og:description', T.seoDesc); meta('name', 'twitter:description', T.seoDesc);
     meta('property', 'og:title', T.seoTitle); meta('name', 'twitter:title', T.seoTitle);
+    if (document.title !== T.seoTitle) document.title = T.seoTitle;
     var url = CFG.urls[L] || (location.origin + location.pathname);
     if (CFG.urls.ar && CFG.urls.en && !document.head.querySelector('link[rel="alternate"][hreflang="ar"][data-rv]')) {
       [['ar', CFG.urls.ar], ['en', CFG.urls.en], ['x-default', CFG.urls.ar]].forEach(function (x) {
